@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WFHS TSA — 2026–2027 Officer Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112040;
+    --navy-card: #0f1e38;
+    --gold: #f5b800;
+    --gold-light: #ffd84d;
+    --gold-dim: rgba(245,184,0,0.12);
+    --white: #f8f9fc;
+    --muted: #8a9bbf;
+    --border: rgba(245,184,0,0.18);
+    --radius: 10px;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(245,184,0,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(245,184,0,0.05) 0%, transparent 55%),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.012) 40px, rgba(255,255,255,0.012) 41px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero {
+    position: relative; z-index: 1;
+    padding: 64px 24px 48px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-badge span {
+    width: 6px; height: 6px; background: var(--gold); border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 8vw, 90px);
+    letter-spacing: 0.04em; line-height: 0.95;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    font-size: 14px; color: var(--muted);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 20px;
+  }
+  .hero-desc {
+    max-width: 600px; margin: 0 auto 28px;
+    color: #a8b8d4; font-size: 14.5px; line-height: 1.7;
+  }
+  .info-strip {
+    display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+    max-width: 640px; margin: 0 auto;
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .info-item {
+    flex: 1; min-width: 140px; padding: 14px 20px;
+    border-right: 1px solid var(--border); text-align: center;
+  }
+  .info-item:last-child { border-right: none; }
+  .info-item-label {
+    font-family: var(--font-mono); font-size: 9px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  .info-item-value { font-size: 13px; font-weight: 600; color: var(--gold); }
+  .form-wrapper {
+    position: relative; z-index: 1;
+    max-width: 820px; margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  .section-label {
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; margin-top: 48px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-label:first-child { margin-top: 0; }
+  .card {
+    background: var(--navy-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 32px;
+    margin-bottom: 16px; transition: border-color 0.2s;
+  }
+  .card:focus-within { border-color: rgba(245,184,0,0.45); }
+  .field { margin-bottom: 24px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--white); margin-bottom: 6px; letter-spacing: 0.01em;
+  }
+  .field-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.55; }
+  .field-required { color: var(--gold); margin-left: 2px; }
+  input[type="text"], input[type="email"], select, textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 7px; padding: 11px 14px;
+    color: var(--white); font-family: var(--font-body); font-size: 14px;
+    outline: none; transition: border-color 0.18s, background 0.18s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold); background: rgba(245,184,0,0.05);
+  }
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f5b800' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px;
+  }
+  select option { background: var(--navy-mid); color: var(--white); }
+  textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+  input[type="file"] {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px dashed rgba(245,184,0,0.3);
+    border-radius: 7px; padding: 20px;
+    color: var(--muted); font-family: var(--font-body); font-size: 13px;
+    cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  }
+  input[type="file"]:hover { border-color: var(--gold); background: var(--gold-dim); }
+  .q-card {
+    background: var(--navy-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 32px;
+    margin-bottom: 16px; transition: border-color 0.2s;
+  }
+  .q-card:focus-within { border-color: rgba(245,184,0,0.45); }
+  .q-number {
+    font-family: var(--font-mono); font-size: 10px; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .q-title { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 10px; line-height: 1.4; }
+  .q-body { font-size: 13.5px; color: #a8b8d4; margin-bottom: 14px; line-height: 1.7; }
+  .q-body p { margin-bottom: 10px; }
+  .q-body p:last-child { margin-bottom: 0; }
+  .q-body ol, .q-body ul { padding-left: 20px; margin-top: 6px; margin-bottom: 10px; }
+  .q-body li { margin-bottom: 5px; }
+  .q-body strong { color: var(--white); }
+  .q-constraint {
+    display: block; width: fit-content;
+    background: rgba(245,184,0,0.08); border: 1px solid rgba(245,184,0,0.2);
+    border-radius: 100px; padding: 3px 10px;
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--gold);
+    letter-spacing: 0.08em; margin-bottom: 14px;
+  }
+  .answer-format {
+    background: rgba(245,184,0,0.06); border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0; padding: 12px 16px;
+    margin-bottom: 14px; font-size: 12.5px; color: #c8d4e8; line-height: 1.6;
+  }
+  .answer-format strong {
+    color: var(--gold); display: block; font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .role-header {
+    display: flex; align-items: center; gap: 16px;
+    background: linear-gradient(135deg, rgba(245,184,0,0.1), rgba(245,184,0,0.03));
+    border: 1px solid rgba(245,184,0,0.3);
+    border-radius: var(--radius); padding: 18px 24px;
+    margin-bottom: 16px; margin-top: 40px;
+  }
+  .role-icon { font-size: 28px; line-height: 1; }
+  .role-header h3 {
+    font-family: var(--font-display); font-size: 24px;
+    letter-spacing: 0.05em; color: var(--gold); line-height: 1; margin-bottom: 2px;
+  }
+  .role-header p { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+  .role-desc {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius); padding: 16px 20px;
+    font-size: 13px; color: #8a9bbf; line-height: 1.65; margin-bottom: 16px; font-style: italic;
+  }
+  .data-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 11.5px; margin: 14px 0; border-radius: 7px; overflow: hidden; }
+  .data-table th { background: rgba(245,184,0,0.15); color: var(--gold); padding: 8px 12px; text-align: left; letter-spacing: 0.08em; font-size: 10px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  .data-table td { padding: 7px 12px; color: #a8b8d4; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .tag-yes { color: #5af090; } .tag-no { color: #ff6b6b; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-section { text-align: center; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--border); }
+  .submit-section p { font-size: 13px; color: var(--muted); margin-bottom: 24px; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .btn-submit {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: var(--navy);
+    font-family: var(--font-display); font-size: 22px; letter-spacing: 0.08em;
+    padding: 16px 52px; border: none; border-radius: 8px;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, background 0.15s, opacity 0.15s;
+    box-shadow: 0 4px 24px rgba(245,184,0,0.3);
+  }
+  .btn-submit:hover:not(:disabled) { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,184,0,0.45); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  .toast {
+    position: fixed; bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--navy-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 28px; font-size: 14px; color: var(--white);
+    z-index: 1000; transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0; pointer-events: none; text-align: center; max-width: 400px; width: 90%;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .toast.success { border-color: #5af090; }
+  .toast.error   { border-color: #ff6b6b; }
+  .toast-title { font-weight: 700; margin-bottom: 4px; }
+  .toast-title.success { color: #5af090; }
+  .toast-title.error   { color: #ff6b6b; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .hero { animation: fadeUp 0.4s ease both; }
+  @media (max-width: 580px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .card, .q-card { padding: 20px 18px; }
+    .hero { padding: 44px 18px 36px; }
+    .info-strip { flex-direction: column; }
+    .info-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .info-item:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge"><span></span> Applications Open · 2026–2027</div>
+  <h1>WFHS <em>TSA</em><br>Officer App</h1>
+  <div class="hero-sub">West Forsyth High School · Technology Student Association</div>
+  <p class="hero-desc">
+    This application is designed to show us how you think — not just what you've done.
+    Every question has a specific format. Follow it. Vague answers, buzzwords, and generic leadership language will not distinguish you.
+    Be concrete. Be honest. Write like you mean it.
+  </p>
+  <div class="info-strip">
+    <div class="info-item">
+      <div class="info-item-label">Deadline</div>
+      <div class="info-item-value">TBD</div>
+    </div>
+    <div class="info-item">
+      <div class="info-item-label">Results</div>
+      <div class="info-item-value">Elections Meeting</div>
+    </div>
+    <div class="info-item">
+      <div class="info-item-label">Chapter Size</div>
+      <div class="info-item-value">~200 Members</div>
+    </div>
+    <div class="info-item">
+      <div class="info-item-label">Questions?</div>
+      <div class="info-item-value">Contact an Officer</div>
+    </div>
+  </div>
+</div>
+
+<div class="form-wrapper">
+
+  <div class="section-label">01 — Applicant Information</div>
+
+  <div class="card">
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label">Full Name <span class="field-required">*</span></label>
+        <input type="text" name="fullName" placeholder="First Last" required />
+      </div>
+      <div class="field">
+        <label class="field-label">Student ID <span class="field-required">*</span></label>
+        <input type="text" name="studentId" placeholder="e.g. 123456" required />
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label">Grade Level (2026–2027) <span class="field-required">*</span></label>
+        <select name="grade" required>
+          <option value="">Select grade</option>
+          <option>10th</option><option>11th</option><option>12th</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Personal Email <span class="field-required">*</span></label>
+        <input type="email" name="email" placeholder="you@example.com" required />
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label">Years in TSA <span class="field-required">*</span></label>
+        <select name="yearsInTsa" required>
+          <option value="">Select</option>
+          <option>1</option><option>2</option><option>3</option><option>4+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Position Applying For <span class="field-required">*</span></label>
+        <select name="position" required>
+          <option value="">Select a position</option>
+          <option>President</option>
+          <option>Vice President</option>
+          <option>Secretary</option>
+          <option>Reporter</option>
+          <option>Treasurer</option>
+          <option>Sergeant at Arms</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label class="field-label">Resume / CV <span class="field-required">*</span></label>
+      <div class="field-hint">Leadership roles, competition results, awards, relevant experience. PDF or Word.</div>
+      <input type="file" name="resume" accept=".pdf,.doc,.docx" required />
+    </div>
+    <div class="field" style="margin-top:20px">
+      <label class="field-label">Official Transcript <span class="field-required">*</span></label>
+      <div class="field-hint">Required for attendance and course load review.</div>
+      <input type="file" name="transcript" accept=".pdf" required />
+    </div>
+  </div>
+
+  <div class="section-label">02 — Universal Questions · All Applicants</div>
+
+  <div class="q-card">
+    <div class="q-number">Q1 · All Positions</div>
+    <div class="q-title">Describe a specific moment in TSA where something went wrong or didn't go as planned.</div>
+    <div class="q-body">
+      <p>Not your highlights — your turning points. Pick one real situation and answer each point directly:</p>
+      <ol>
+        <li>What was the situation and what went wrong?</li>
+        <li>What did you do in the moment — specifically?</li>
+        <li>What did you do differently after it?</li>
+        <li>What does this show about how you'd lead as an officer?</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label each answer 1, 2, 3, 4. Don't blend them into a paragraph.</div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="q1_experience" placeholder="1. Situation: ...&#10;2. What I did: ...&#10;3. What I changed: ...&#10;4. What it shows: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q2 · All Positions</div>
+    <div class="q-title">Competition placements have been inconsistent. What would you personally do in your role to change that?</div>
+    <div class="q-body">
+      <p>Don't give a chapter-wide strategy. Tell us what you specifically own and execute in your position. Required:</p>
+      <ul>
+        <li>The one root cause you believe is actually driving weak placements</li>
+        <li>At least 3 concrete actions with timing — when in the year does each one happen?</li>
+        <li>How you'd know whether it's working — give a specific metric</li>
+      </ul>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Root cause → numbered action list with timing → success metric.</div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="q2_placements" placeholder="Root cause: ...&#10;&#10;Actions:&#10;1. [Action] — [when in the year]&#10;2. [Action] — [when]&#10;3. [Action] — [when]&#10;&#10;How I'd measure success: ..."></textarea>
+  </div>
+
+  <!-- PRESIDENT -->
+  <div class="role-header">
+    <div class="role-icon">🏛️</div>
+    <div><h3>President</h3><p>Chapter Leadership · Strategy · Culture</p></div>
+  </div>
+  <div class="role-desc">The President sets direction and owns outcomes. With ~200 members, multiple events, and an advisor with 30 min/week, this role operates independently. You make real decisions under real pressure and keep the officer team aligned and accountable without being hand-held.</div>
+
+  <div class="q-card">
+    <div class="q-number">Q3 · President</div>
+    <div class="q-title">The chapter has lost 40% of its members over two years. You have one semester and 30 minutes of advisor time per week. Walk us through your exact plan.</div>
+    <div class="q-body">
+      <p>Don't pitch ideas — give us a sequenced plan with real tradeoffs.</p>
+      <ol>
+        <li><strong>First 2 weeks:</strong> List the first 3 things you do, in order. Why that order specifically?</li>
+        <li><strong>Weeks 3–6:</strong> What is your primary focus? What are you explicitly deprioritizing and why?</li>
+        <li><strong>Weeks 7–12:</strong> What does success look like? Give a number or observable outcome — not a feeling.</li>
+        <li><strong>Non-negotiables:</strong> Two things you'd protect even under officer pushback. Why these two?</li>
+        <li><strong>Cut list:</strong> One thing you'd delay or eliminate that might feel important but isn't actually the priority right now.</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–5. Don't blend them. Each section should stand alone.</div>
+    <div class="q-constraint">300–400 words</div>
+    <textarea name="qp1_trouble" placeholder="1. First 2 weeks (in order):&#10;   a) ...&#10;   b) ...&#10;   c) ...&#10;   Why this order: ...&#10;&#10;2. Weeks 3–6: Focus = ... / Deprioritizing = ... because ...&#10;&#10;3. Weeks 7–12: Success = [specific number or outcome]&#10;&#10;4. Non-negotiables:&#10;   a) ... because ...&#10;   b) ... because ...&#10;&#10;5. Cut: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q4 · President</div>
+    <div class="q-title">Two officers are missing deadlines and one is openly challenging your decisions in front of members. You can't remove them. What do you do?</div>
+    <div class="q-body">
+      <ol>
+        <li>How quickly do you act — hours, days, next meeting? Why that timing?</li>
+        <li>What do you actually say to the officer who's challenging you publicly? Give us the key points of that conversation.</li>
+        <li>What do you say to the two who are missing deadlines? Is it the same conversation or different?</li>
+        <li>What structural change do you make after these conversations so it doesn't repeat?</li>
+        <li>At what point, if any, does this go to the advisor? What's the threshold?</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–5. "I would talk to them" is not specific enough — give the actual substance of what you'd say.</div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="qp2_conflict" placeholder="1. Timing + why: ...&#10;2. Public challenger — key points I'd make: ...&#10;3. Deadline-missers — same or different? What I'd say: ...&#10;4. Structural change: ...&#10;5. Escalation threshold: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q5 · President</div>
+    <div class="q-title">By end of your term, what is concretely different about WFHS TSA? Give us measurable outcomes — not values.</div>
+    <div class="q-body">
+      <p>Name 3 specific, observable things that would be different. For each one:</p>
+      <ul>
+        <li>Current state → your target (use numbers where possible)</li>
+        <li>The single biggest obstacle between those two points</li>
+        <li>The first concrete step you'd take to clear that obstacle</li>
+      </ul>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Three items, each with current state → target → obstacle → first step.</div>
+    <div class="q-constraint">200–250 words</div>
+    <textarea name="qp3_vision" placeholder="1. [Area]&#10;   Now: X → Target: Y&#10;   Obstacle: ...&#10;   First step: ...&#10;&#10;2. [Area]&#10;   Now: X → Target: Y&#10;   Obstacle: ...&#10;   First step: ...&#10;&#10;3. [Area]&#10;   Now: X → Target: Y&#10;   Obstacle: ...&#10;   First step: ..."></textarea>
+  </div>
+
+  <!-- VP -->
+  <div class="role-header">
+    <div class="role-icon">⚡</div>
+    <div><h3>Vice President</h3><p>Operations · Events · Execution</p></div>
+  </div>
+  <div class="role-desc">The VP is the operational engine of the chapter. While the President sets direction, the VP makes sure things actually happen — events get planned, tasks get delegated and tracked, and nothing falls through the cracks between meetings.</div>
+
+  <div class="q-card">
+    <div class="q-number">Q6 · Vice President</div>
+    <div class="q-title">What does the VP own that breaks down without you? Give us the real list.</div>
+    <div class="q-body">
+      <p>"Supporting the president" is not an answer. Every VP candidate says that. Instead:</p>
+      <ol>
+        <li>List 4–5 specific responsibilities that have your name on them — not shared ownership.</li>
+        <li>For each: what does it look like if you drop it? What breaks?</li>
+        <li>You and the president genuinely disagree on something — she outranks you. Walk through exactly what you do: what you say, when, and what you do if she doesn't change her mind after you've made your case.</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Numbered list for 1+2, short paragraph for 3.</div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="qvp1_role" placeholder="What I own:&#10;1. [Item] → If I drop it: ...&#10;2. [Item] → If I drop it: ...&#10;3. [Item] → If I drop it: ...&#10;4. [Item] → If I drop it: ...&#10;&#10;When I disagree: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q7 · Vice President</div>
+    <div class="q-title">GATSA told us to host a social in 3 weeks. $150. No venue. Two unreliable officers. 18 people at the last meeting. Go.</div>
+    <div class="q-body">
+      <ol>
+        <li><strong>Event choice:</strong> What type of event — specifically? Why this one given these exact constraints?</li>
+        <li><strong>Week 1 task list:</strong> Every task, who owns it, and what "done" looks like. Use bullets.</li>
+        <li><strong>Week 2 task list:</strong> Same format.</li>
+        <li><strong>Week 3 task list:</strong> Same format.</li>
+        <li><strong>Budget:</strong> Line-item breakdown — every dollar of the $150 accounted for.</li>
+        <li><strong>Risk:</strong> One of the two unreliable officers drops something critical in week 3. Exactly what do you do?</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–6. Use bullet points for task lists — don't write them as prose.</div>
+    <div class="q-constraint">300–400 words</div>
+    <textarea name="qvp2_social" placeholder="1. Event: ... because ...&#10;&#10;2. Week 1:&#10;   • [Task] — Owner: — Done when: ...&#10;&#10;3. Week 2:&#10;   • ...&#10;&#10;4. Week 3:&#10;   • ...&#10;&#10;5. Budget:&#10;   • [Item]: $X&#10;   • [Item]: $X&#10;   Total: $150&#10;&#10;6. Risk plan: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q8 · Vice President</div>
+    <div class="q-title">It's week 6. Three officers are consistently not following through. How do you fix it without making everything worse?</div>
+    <div class="q-body">
+      <ol>
+        <li>What's the first thing you do to diagnose why — what do you ask, check, or observe?</li>
+        <li>Do you address it individually, as a group, or both? Why?</li>
+        <li>What are the key points of that conversation — what do you actually say?</li>
+        <li>What check-in system do you put in place after so this doesn't repeat?</li>
+      </ol>
+    </div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="qvp3_disagree" placeholder="1. How I'd diagnose it: ...&#10;2. Individual vs. group: ...&#10;3. The actual conversation: ...&#10;4. System to prevent recurrence: ..."></textarea>
+  </div>
+
+  <!-- SECRETARY -->
+  <div class="role-header">
+    <div class="role-icon">📋</div>
+    <div><h3>Secretary</h3><p>Records · Communications · Organization</p></div>
+  </div>
+  <div class="role-desc">The Secretary is the chapter's institutional memory. Every record gap, every missed communication, every disputed payment eventually lands here. If records are messy, officers make bad decisions. If communications are inconsistent, members disengage.</div>
+
+  <div class="q-card">
+    <div class="q-number">Q9 · Secretary</div>
+    <div class="q-title">An officer says they paid dues in cash to someone else. You have no record. Three other members have the same story. Walk us through what you do right now.</div>
+    <div class="q-body">
+      <ol>
+        <li>First verification step — what do you actually check? Name the specific records or people.</li>
+        <li>What do you tell the members in the meantime — exactly?</li>
+        <li>How do you make a final call when you can't fully verify it either way?</li>
+        <li>What specific process change do you implement immediately so this can't happen again?</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–4. Name the actual tools or records you'd check.</div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="qs1_role" placeholder="1. First verification step: ...&#10;2. What I tell members: ...&#10;3. How I make the call: ...&#10;4. Process change: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q10 · Secretary — Practical Task</div>
+    <div class="q-title">Build the member database. Then tell us everything that's wrong with the data.</div>
+    <div class="q-body">
+      <p>Below is raw data for 10 new members. Build a clean spreadsheet with all five columns and two summary formulas: one counting members who completed membership forms, one counting members who are fully registered (both fields Yes).</p>
+      <p>After uploading, list every data issue you notice — one bullet per issue, with your resolution for each.</p>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Student ID</th><th>Shirt</th><th>Membership Form</th><th>Registration</th></tr></thead>
+      <tbody>
+        <tr><td>Alex Johnson</td><td>1001</td><td>M</td><td class="tag-yes">Yes</td><td class="tag-yes">Yes</td></tr>
+        <tr><td>Brianna Lee</td><td>1002</td><td>S</td><td class="tag-no">No</td><td class="tag-yes">Yes</td></tr>
+        <tr><td>Carlos Ramirez</td><td>1003</td><td>L</td><td class="tag-yes">Yes</td><td class="tag-no">No</td></tr>
+        <tr><td>Danielle Smith</td><td>1004</td><td>M</td><td class="tag-yes">Yes</td><td class="tag-yes">Yes</td></tr>
+        <tr><td>Ethan Nguyen</td><td>1005</td><td>XL</td><td class="tag-no">No</td><td class="tag-no">No</td></tr>
+        <tr><td>Fiona Patel</td><td>1006</td><td>S</td><td class="tag-yes">Yes</td><td class="tag-yes">Yes</td></tr>
+        <tr><td>George Brown</td><td>1007</td><td>L</td><td class="tag-no">No</td><td class="tag-yes">Yes</td></tr>
+        <tr><td>Hannah Davis</td><td>1008</td><td>M</td><td class="tag-yes">Yes</td><td class="tag-yes">Yes</td></tr>
+        <tr><td>Isaac Martinez</td><td>1009</td><td>XL</td><td class="tag-yes">Yes</td><td class="tag-no">No</td></tr>
+        <tr><td>Jasmine Clark</td><td>1010</td><td>S</td><td class="tag-no">No</td><td class="tag-no">No</td></tr>
+      </tbody>
+    </table>
+    <div class="field">
+      <label class="field-label">Upload your spreadsheet <span class="field-required">*</span></label>
+      <input type="file" name="spreadsheet" accept=".xlsx,.csv,.xls" />
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">Data issues + your resolution for each</label>
+      <div class="field-hint">One bullet per issue. Don't summarize — identify each problem specifically.</div>
+      <textarea name="qs2_dataIssues" style="min-height:100px" placeholder="• Issue: ... → Resolution: ...&#10;• Issue: ... → Resolution: ..."></textarea>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q11 · Secretary</div>
+    <div class="q-title">Chapter announcements go out through three channels and half the members still miss everything. Design the communication system you'd build from scratch.</div>
+    <div class="q-body">
+      <ol>
+        <li><strong>Platform audit:</strong> Which platforms do you keep, cut, or add — and why each one?</li>
+        <li><strong>Cadence:</strong> What goes out, how often, and who writes it? Give a weekly or monthly schedule.</li>
+        <li><strong>Engagement:</strong> How do you make members actually read it? What's your specific strategy — not "make it interesting."</li>
+        <li><strong>Ownership:</strong> What does the Secretary personally own vs. what gets delegated?</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–4. Bullet points encouraged for platforms and cadence.</div>
+    <div class="q-constraint">200–250 words</div>
+    <textarea name="qs3_comms" placeholder="1. Platforms:&#10;   • Keep: ... because ...&#10;   • Cut: ... because ...&#10;   • Add: ... because ...&#10;&#10;2. Cadence: ...&#10;&#10;3. Engagement strategy: ...&#10;&#10;4. Secretary owns: ... / Delegates: ..."></textarea>
+  </div>
+
+  <!-- REPORTER -->
+  <div class="role-header">
+    <div class="role-icon">📸</div>
+    <div><h3>Reporter</h3><p>Brand · Content · Communications</p></div>
+  </div>
+  <div class="role-desc">The Reporter controls how WFHS TSA is perceived — by members, by other chapters, by potential recruits scrolling Instagram. A strong Reporter builds a content system that runs all year, not just a highlights reel posted after big events.</div>
+
+  <div class="q-card">
+    <div class="q-number">Q12 · Reporter</div>
+    <div class="q-title">Design the chapter's full content system for the year. Not individual posts — the entire structure.</div>
+    <div class="q-body">
+      <ol>
+        <li><strong>Platform roles:</strong> Which platforms do we use and what is each one specifically for? What's the audience and purpose of each?</li>
+        <li><strong>Monthly calendar:</strong> One or two content priorities per month, August through May. (e.g., "September — recruitment push + first meeting recap")</li>
+        <li><strong>Event workflow:</strong> At a competition or big event, what's your exact process before, during, and after to capture and publish content?</li>
+        <li><strong>Metric:</strong> How do you know the content is working? Name a specific number you'd track.</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–4. Use bullet lists for platform strategy and monthly calendar.</div>
+    <div class="q-constraint">250–350 words</div>
+    <textarea name="qr1_role" placeholder="1. Platforms:&#10;   • Instagram: purpose = ..., audience = ...&#10;   • GroupMe: ...&#10;&#10;2. Calendar:&#10;   • Aug: ...&#10;   • Sep: ...&#10;   • Oct: ...&#10;   (continue through May)&#10;&#10;3. Event workflow:&#10;   Before: ...&#10;   During: ...&#10;   After: ...&#10;&#10;4. Metric: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q13 · Reporter — Design Task</div>
+    <div class="q-title">Design our SLC post. The real one — not a draft, not a template.</div>
+    <div class="q-body">
+      <p>Our chapter just returned from SLC. Design a polished Instagram post (single graphic or carousel) that captures the energy of the conference while representing WFHS TSA's brand.</p>
+      <p><strong>Hard requirements:</strong></p>
+      <ul>
+        <li>Navy <strong style="color:var(--gold)">#0A1628</strong> and Gold <strong style="color:var(--gold)">#F5B800</strong> — non-negotiable</li>
+        <li>Chapter name visible in the graphic</li>
+        <li>Must look postable — no placeholder text, no unfinished elements</li>
+        <li>Any tool: Canva, Photoshop, Figma, Illustrator — your choice</li>
+      </ul>
+      <p>After uploading: write (a) the exact caption you'd post and (b) 2–3 sentences explaining your design choices — why this layout, these visuals, this tone. If the post is strong enough, it goes on the actual account.</p>
+    </div>
+    <div class="field">
+      <label class="field-label">Upload your graphic(s) <span class="field-required">*</span></label>
+      <div class="field-hint">PNG, JPG, or PDF. Carousel → ZIP or multi-page PDF.</div>
+      <input type="file" name="designGraphic" accept=".png,.jpg,.jpeg,.pdf,.zip" />
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">Caption + design rationale <span class="field-required">*</span></label>
+      <textarea name="qr2_designRationale" style="min-height:110px" placeholder="Caption: [write exactly what you'd post]&#10;&#10;Design rationale: [why these choices — layout, colors, tone]"></textarea>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q14 · Reporter</div>
+    <div class="q-title">It's October 1st. Give us the content calendar through December — structured, not just vibes.</div>
+    <div class="q-body">
+      <p>State competition season starts in January. You have three months to build the chapter's reputation going into crunch time. For each month:</p>
+      <ul>
+        <li>2–3 content priorities — what story are you telling this month?</li>
+        <li>Posting frequency</li>
+        <li>One specific post you'd actually execute — not a category, an actual post idea</li>
+      </ul>
+    </div>
+    <div class="q-constraint">150–250 words</div>
+    <textarea name="qr3_calendar" placeholder="October:&#10;  Priorities: ...&#10;  Frequency: X posts/week&#10;  Specific post: ...&#10;&#10;November:&#10;  Priorities: ...&#10;  Frequency: ...&#10;  Specific post: ...&#10;&#10;December:&#10;  Priorities: ...&#10;  Frequency: ...&#10;  Specific post: ..."></textarea>
+  </div>
+
+  <!-- TREASURER -->
+  <div class="role-header">
+    <div class="role-icon">💰</div>
+    <div><h3>Treasurer</h3><p>Finance · Fundraising · Accountability</p></div>
+  </div>
+  <div class="role-desc">The Treasurer is responsible for every dollar the chapter touches — dues, competition fees, fundraiser revenue, reimbursements. The best treasurers don't just track money; they build systems that make finances transparent and prevent conflict before it starts.</div>
+
+  <div class="q-card">
+    <div class="q-number">Q15 · Treasurer</div>
+    <div class="q-title">Build the financial system. Walk us through exactly how it works.</div>
+    <div class="q-body">
+      <ol>
+        <li><strong>Tracking:</strong> What tool(s) do you use? What columns does your tracker have? How often is it updated?</li>
+        <li><strong>Transparency:</strong> How do officers see the current financial picture — dashboard, weekly update, shared doc? What do members see vs. officers?</li>
+        <li><strong>Reimbursements:</strong> An officer bought supplies and wants $40 back. Walk through every step from their request to the money in their hand.</li>
+        <li><strong>Disputes:</strong> An officer claims they were reimbursed for something you have zero record of. Step by step — what do you do?</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–4. Name actual tools (Google Sheets, Excel, Venmo, Zelle, etc.).</div>
+    <div class="q-constraint">250–350 words</div>
+    <textarea name="qt1_systems" placeholder="1. Tracking: tool = ..., columns = ..., updated every ...&#10;2. Transparency: ...&#10;3. Reimbursement process:&#10;   Step 1: ...&#10;   Step 2: ...&#10;4. Dispute process:&#10;   Step 1: ...&#10;   Step 2: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q16 · Treasurer</div>
+    <div class="q-title">$300 seed budget. $800 goal. 6 weeks. Show your work.</div>
+    <div class="q-body">
+      <ol>
+        <li><strong>The fundraiser:</strong> What is it — specifically? Why does it make financial sense for this timeline?</li>
+        <li><strong>Budget:</strong> How does the $300 get spent? Actual line items with dollar amounts.</li>
+        <li><strong>Revenue math:</strong> How much do you expect to make? Show the calculation. (e.g., 40 items × $8 profit = $320)</li>
+        <li><strong>Weekly tracking:</strong> What specifically do you check each week to know you're on pace?</li>
+        <li><strong>Week 4 problem:</strong> You've raised $350 with 2 weeks left and need $450 more. Exactly what do you do?</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–5. Show the actual math for #3 — don't estimate without showing your work.</div>
+    <div class="q-constraint">300–400 words</div>
+    <textarea name="qt2_fundraiser" placeholder="1. Fundraiser: ... because ...&#10;&#10;2. Budget:&#10;   • [Item]: $X&#10;   • [Item]: $X&#10;   Total spent: $300&#10;&#10;3. Revenue: [units] × $[profit each] = $[total]&#10;&#10;4. Weekly check: ...&#10;&#10;5. Week 4 problem: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q17 · Treasurer</div>
+    <div class="q-title">It's week 6. Only 34 of 80 members paid dues. Three say they paid cash to another officer. You have no record.</div>
+    <div class="q-body">
+      <ol>
+        <li><strong>Unpaid members:</strong> What's your outreach plan — what do you send, to who, and by when?</li>
+        <li><strong>Disputed cash:</strong> How do you investigate — who do you talk to and in what order? How do you make a final call with incomplete information?</li>
+        <li><strong>Process fix:</strong> What one change do you implement immediately so cash payments are never unverifiable again?</li>
+      </ol>
+    </div>
+    <div class="q-constraint">200–250 words</div>
+    <textarea name="qt3_dues" placeholder="1. Outreach plan:&#10;   Send: ...&#10;   To who: ...&#10;   By when: ...&#10;&#10;2. Disputed cash investigation:&#10;   Step 1: ...&#10;   Step 2: ...&#10;   Final call when: ...&#10;&#10;3. Process fix: ..."></textarea>
+  </div>
+
+  <!-- SERGEANT AT ARMS -->
+  <div class="role-header">
+    <div class="role-icon">🛡️</div>
+    <div><h3>Sergeant at Arms</h3><p>Order · Membership · Culture</p></div>
+  </div>
+  <div class="role-desc">The Sergeant at Arms is the first person members interact with and often the reason they come back — or don't. This role owns meeting environment, membership culture, and the chapter's ability to retain people past the first month.</div>
+
+  <div class="q-card">
+    <div class="q-number">Q18 · Sergeant at Arms</div>
+    <div class="q-title">What does the Sergeant at Arms actually own? Give us the real list — not the job description.</div>
+    <div class="q-body">
+      <ol>
+        <li>List 4–5 specific responsibilities that have your name on them — no shared ownership.</li>
+        <li>For each: what breaks if you don't execute it?</li>
+        <li>One thing this role could do that it historically hasn't — something you'd add that would make a visible difference.</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Numbered list for 1+2. Short paragraph for 3.</div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="qsaa1_role" placeholder="What I own:&#10;1. [Item] → If I drop it: ...&#10;2. [Item] → If I drop it: ...&#10;3. [Item] → If I drop it: ...&#10;4. [Item] → If I drop it: ...&#10;&#10;What I'd add that hasn't been done: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q19 · Sergeant at Arms</div>
+    <div class="q-title">The meeting is falling apart. President is 10 minutes late. Half the room is on phones. One member is visibly upset. No agenda. Go.</div>
+    <div class="q-body">
+      <p>Walk through the next 10 minutes exactly. "I'd take control" is not an answer — give us the actual words and the order you'd do things.</p>
+      <ol>
+        <li><strong>First 60 seconds:</strong> What do you say to get the room's attention? Write it out.</li>
+        <li><strong>Minutes 2–5:</strong> How do you run a meeting with no agenda? What do you cover and in what order?</li>
+        <li><strong>Upset member:</strong> During the meeting or after — and what do you actually say to them?</li>
+        <li><strong>President arrives:</strong> How do you hand off without making it awkward?</li>
+      </ol>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Label 1–4. Write the actual words you'd say in quotes where relevant.</div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="qsaa2_meeting" placeholder='1. First 60 sec: "..." Then I...&#10;2. Minutes 2–5: ...&#10;3. Upset member (when + what I say): ...&#10;4. Handoff: ...'></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q20 · Sergeant at Arms</div>
+    <div class="q-title">Members aren't coming back after the first month. Give us a specific retention plan — no vague outreach ideas.</div>
+    <div class="q-body">
+      <p>We lose most members between weeks 3 and 8. Describe 3 concrete initiatives. Each one must include:</p>
+      <ul>
+        <li>What it is — specifically (not "a buddy system" without details)</li>
+        <li>When it happens — which week of the school year</li>
+        <li>Who executes it</li>
+        <li>How you'd know if it worked — give a measurable outcome</li>
+      </ul>
+    </div>
+    <div class="answer-format"><strong>Answer format</strong>Three initiatives, each with all four points answered.</div>
+    <div class="q-constraint">200–300 words</div>
+    <textarea name="qsaa3_membership" placeholder="Initiative 1:&#10;  What: ...&#10;  When: Week X&#10;  Who: ...&#10;  Metric: ...&#10;&#10;Initiative 2:&#10;  What: ...&#10;  When: ...&#10;  Who: ...&#10;  Metric: ...&#10;&#10;Initiative 3:&#10;  What: ...&#10;  When: ...&#10;  Who: ...&#10;  Metric: ..."></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-number">Q21 · Sergeant at Arms</div>
+    <div class="q-title">One member has been visibly disengaged and disruptive for three straight meetings. Other members are starting to notice. What do you do?</div>
+    <div class="q-body">
+      <ol>
+        <li>Do you address it after meeting 1, 2, or 3 — and why that specific timing?</li>
+        <li>What are the key points of the conversation you'd have with them?</li>
+        <li>At what point does this become a president or advisor issue — and what does that handoff look like?</li>
+      </ol>
+    </div>
+    <div class="q-constraint">150–200 words</div>
+    <textarea name="qsaa4_disruptive" placeholder="1. When I address it + why that timing: ...&#10;2. Key points of the conversation: ...&#10;3. Escalation threshold + handoff: ..."></textarea>
+  </div>
+
+  <div class="submit-section">
+    <p>By submitting, you confirm all responses are your own work and that the information provided is accurate.</p>
+    <button class="btn-submit" type="button" id="submitBtn" onclick="submitApplication()">
+      Submit Application →
+    </button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle"></div>
+  <div id="toastMsg"></div>
+</div>
+
+<script>
+  // ── CHANGE THIS to your deployed backend URL ──────────────
+  // Local:    http://localhost:3001
+  // Railway:  https://your-app.railway.app
+  const BACKEND_URL = 'http://localhost:3001';
+
+  function showToast(title, msg, type) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastTitle').className = `toast-title ${type}`;
+    document.getElementById('toastMsg').textContent = msg;
+    t.className = `toast ${type} show`;
+    setTimeout(() => { t.className = 'toast'; }, 6000);
+  }
+
+  function collectFormData() {
+    const fd = new FormData();
+    document.querySelectorAll('input[name], select[name], textarea[name]').forEach(el => {
+      if (el.type !== 'file' && el.name) fd.append(el.name, el.value);
+    });
+    document.querySelectorAll('input[type="file"][name]').forEach(el => {
+      Array.from(el.files).forEach(file => fd.append(el.name, file));
+    });
+    return fd;
+  }
+
+  function validate() {
+    const required = [
+      { name: 'fullName',   label: 'Full Name' },
+      { name: 'studentId',  label: 'Student ID' },
+      { name: 'grade',      label: 'Grade Level' },
+      { name: 'email',      label: 'Email' },
+      { name: 'yearsInTsa', label: 'Years in TSA' },
+      { name: 'position',   label: 'Position' },
+    ];
+    for (const { name, label } of required) {
+      const el = document.querySelector(`[name="${name}"]`);
+      if (!el || !el.value.trim()) {
+        el && el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return `Please fill in: ${label}`;
+      }
+    }
+    const email = document.querySelector('[name="email"]').value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Please enter a valid email address.';
+    return null;
+  }
+
+  async function submitApplication() {
+    const error = validate();
+    if (error) { showToast('Missing information', error, 'error'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/submit`, {
+        method: 'POST',
+        body: collectFormData(),
+      });
+      const data = await response.json();
+      if (response.ok && data.success) {
+        showToast('✅ Application received!', `ID: ${data.submissionId}. Check your email for confirmation.`, 'success');
+        btn.textContent = 'Submitted ✓';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        throw new Error(data.error || 'Submission failed.');
+      }
+    } catch (err) {
+      showToast('Submission failed', err.message || 'Something went wrong. Try again or contact an officer.', 'error');
+      btn.disabled = false;
+      btn.textContent = 'Submit Application →';
+    }
+  }
+</script>
+</body>
+</html>

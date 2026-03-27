@@ -30,7 +30,12 @@ const nodemailer = require('nodemailer');
 const XLSX       = require('xlsx');
 const path       = require('path');
 const fs         = require('fs');
-const { v4: uuidv4 } = require('uuid');
+// uuid is an ESM-only package in v7+; use dynamic import inside an async IIFE
+// so that require() (CommonJS) does not attempt to load it synchronously.
+let uuidv4;
+
+(async () => {
+  ({ v4: uuidv4 } = await import('uuid'));
 
 const app  = express();
 const PORT = process.env.PORT || 3001;
@@ -411,3 +416,5 @@ app.listen(PORT, () => {
   console.log(`   GET  /admin/download      — download Excel (password required)`);
   console.log(`   GET  /admin/files/:id     — list uploaded files for a submission\n`);
 });
+
+})(); // end async IIFE
